@@ -1,0 +1,6 @@
+{
+  "name": "Competence Verification Simulator",
+  "description": "Interactive simulator for digital-trace competence verification scenarios, aggregation rules, recency, corroboration, and sensitivity analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
