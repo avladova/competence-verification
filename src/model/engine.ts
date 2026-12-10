@@ -373,7 +373,7 @@ export function runSensitivityAnalysis(
   team: EmployeeProfile[],
   candidates: CandidateProfile[],
   params: ModelParameters,
-  drawsPerMode: number = 5000,
+  drawsPerMode: number = 20000,
   seed: number = 202604
 ): SensitivitySummary {
   const baseline = evaluateCandidates(competencies, team, candidates, params);
@@ -451,8 +451,8 @@ export function runSensitivityAnalysis(
 
   // 3. Find w(T0) threshold where leader flips (if any)
   let t0ThresholdForReversal: number | null = null;
-  for (let step = 1; step <= 100; step++) {
-    const w0 = step / 100;
+  for (let step = 1; step <= 1000; step++) {
+    const w0 = step / 1000;
     const res = evaluateCandidates(competencies, team, candidates, {
       ...params,
       tierWeights: { ...params.tierWeights, T0: w0 },

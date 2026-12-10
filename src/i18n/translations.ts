@@ -9,12 +9,12 @@ export const LEVELS_OPTIONS = [
 
 export const TEXT = {
   ru: {
-    brand: 'SkillTrace',
+    brand: 'Competence Verification Simulator',
     navScenarios: 'Кандидаты',
     navTeam: 'Дефицит команды',
     navSensitivity: 'Надёжность',
     exportCsv: 'Экспорт шорт-листа',
-    heroTitle: 'Отбор кандидатов по подтверждённым навыкам',
+    heroTitle: 'Отбор кандидатов по подтверждённым навыкам (иллюстративная модель, синтетические данные)',
     heroSubtitle:
       'Оценка соискателей по реальному закрытию дефицитов команды вместо фильтрации по ключевым словам в резюме.',
     presetsArticle: 'Основные сценарии',
@@ -63,7 +63,7 @@ export const TEXT = {
     extRecency: 'Учитывать свежесть сертификатов',
     extRecencyHint: 'Вес T1/T2 снижается со временем по периоду полураспада h_k',
     extCorrob: 'Суммировать независимые источники',
-    extCorrobHint: 'Несколько разных источников T1 усиливают вес до потолка T2',
+    extCorrobHint: 'Независимые источники одного уровня усиливают вес до потолка T2; дубли из одного источника не учитываются',
     extAttested: 'Считать уровень по факту теста (λ)',
     extAttestedHint: 'Заниженная самооценка не штрафуется, завышение корректируется',
     halfLifeLabel: 'Срок актуальности h_k (лет)',
@@ -75,12 +75,12 @@ export const TEXT = {
       'Насколько устойчиво 1-е место лидера при изменении весов источников и неточностях в резюме.',
   },
   en: {
-    brand: 'SkillTrace',
+    brand: 'Competence Verification Simulator',
     navScenarios: 'Candidates',
     navTeam: 'Team Gap',
     navSensitivity: 'Stability',
     exportCsv: 'Export Shortlist',
-    heroTitle: 'Evidence-Based Candidate Screening',
+    heroTitle: 'Evidence-Based Candidate Screening (illustrative model, synthetic data)',
     heroSubtitle:
       'Rank applicants by how well they close real team skill gaps instead of relying on resume keywords.',
     presetsArticle: 'Core Scenarios',
@@ -129,7 +129,7 @@ export const TEXT = {
     extRecency: 'Apply credential decay',
     extRecencyHint: 'Older T1/T2 proof decays exponentially by half-life h_k',
     extCorrob: 'Combine independent sources',
-    extCorrobHint: 'Multiple independent T1 sources stack up to T2 ceiling',
+    extCorrobHint: 'Independent sources of the same tier raise the weight up to the T2 ceiling; duplicates from one source add nothing',
     extAttested: 'Score by actual test level (λ)',
     extAttestedHint: 'Modest claims are not penalized; overclaims are corrected',
     halfLifeLabel: 'Half-life h_k (years)',

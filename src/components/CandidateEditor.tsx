@@ -157,6 +157,11 @@ export const CandidateEditor: React.FC<CandidateEditorProps> = ({
                       {claim.independentSources}
                     </span>
                   </div>
+                  <p className="text-[10px] text-slate-500 mb-1">
+                    {lang === 'ru'
+                      ? 'Артефакты одного эмитента или системы считаются за 1 источник'
+                      : 'Artifacts from the same issuer or system count as 1 source'}
+                  </p>
                   <input
                     type="range"
                     min={1}

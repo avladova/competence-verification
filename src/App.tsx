@@ -59,7 +59,7 @@ function clonePresetData(presetId: string): {
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('ru');
+  const [lang, setLang] = useState<Lang>('en');
   const [activePresetId, setActivePresetId] = useState<string>(SCENARIO_PRESETS[0].id);
 
   const initial = useMemo(() => clonePresetData(SCENARIO_PRESETS[0].id), []);
@@ -145,8 +145,16 @@ export default function App() {
   );
 
   const sensitivitySummary = useMemo(
-  () => runSensitivityAnalysis(COMPETENCIES, team, candidates, params, sensitivityDraws, sensitivitySeed),
-  [team, candidates, params, sensitivityDraws, sensitivitySeed]
+    () =>
+      runSensitivityAnalysis(
+        COMPETENCIES,
+        team,
+        candidates,
+        params,
+        sensitivityDraws,
+        sensitivitySeed
+      ),
+    [team, candidates, params, sensitivityDraws, sensitivitySeed]
   );
 
   const keywordLeader = useMemo(() => {
