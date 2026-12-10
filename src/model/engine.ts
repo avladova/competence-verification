@@ -373,7 +373,8 @@ export function runSensitivityAnalysis(
   team: EmployeeProfile[],
   candidates: CandidateProfile[],
   params: ModelParameters,
-  drawsPerMode: number = 5000
+  drawsPerMode: number = 5000,
+  seed: number = 202604
 ): SensitivitySummary {
   const baseline = evaluateCandidates(competencies, team, candidates, params);
   const baselineTopId = getStrictDeltaLeader(baseline.metrics) ?? '';
@@ -401,7 +402,7 @@ export function runSensitivityAnalysis(
   }
 
   // 2. Monte Carlo perturbation of claimed/attested levels by +-1/3 with probability p in {0, 0.3, 0.5}
-  const prng = createPrng(202604);
+  const prng = createPrng(seed);
   const pValues = [0, 0.3, 0.5];
   const mcResults = pValues.map((p) => {
     let preserved = 0;
@@ -464,6 +465,7 @@ export function runSensitivityAnalysis(
 
   return {
     baselineTopId,
+    seed,
     gridTotal,
     gridPreserved,
     gridPct: gridTotal > 0 ? (gridPreserved / gridTotal) * 100 : 100,
