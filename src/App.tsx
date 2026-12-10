@@ -631,8 +631,8 @@ export default function App() {
                     </div>
                     <input
                       type="range"
-                      min={1.1}
-                      max={6.0}
+                      min={1}
+                      max={10}
                       step={0.1}
                       value={params.lqOrder}
                       onChange={(e) =>
