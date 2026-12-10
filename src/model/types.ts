@@ -135,6 +135,7 @@ export interface AggregationComparisonRow {
 
 export interface SensitivitySummary {
   baselineTopId: string;
+  seed: number;
   gridTotal: number;
   gridPreserved: number;
   gridPct: number;
