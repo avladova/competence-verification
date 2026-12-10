@@ -73,8 +73,8 @@ export default function App() {
   );
   const [params, setParams] = useState<ModelParameters>(initial.params);
   const [expandedCandidateId, setExpandedCandidateId] = useState<string | null>(null);
-  const [sensitivityDraws, setSensitivityDraws] = useState<number>(5000);
-  const [sensitivitySeedTick, setSensitivitySeedTick] = useState<number>(0);
+  const [sensitivityDraws, setSensitivityDraws] = useState<number>(20000);
+  const [sensitivitySeed, setSensitivitySeed] = useState<number>(202604);
 
   const t = TEXT[lang];
   const activePreset =
@@ -145,16 +145,8 @@ export default function App() {
   );
 
   const sensitivitySummary = useMemo(
-    () =>
-      runSensitivityAnalysis(
-        COMPETENCIES,
-        team,
-        candidates,
-        params,
-        sensitivityDraws
-      ),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [team, candidates, params, sensitivityDraws, sensitivitySeedTick]
+  () => runSensitivityAnalysis(COMPETENCIES, team, candidates, params, sensitivityDraws, sensitivitySeed),
+  [team, candidates, params, sensitivityDraws, sensitivitySeed]
   );
 
   const keywordLeader = useMemo(() => {
@@ -807,9 +799,10 @@ export default function App() {
         <SensitivityPanel
           summary={sensitivitySummary}
           drawsCount={sensitivityDraws}
+          seed={sensitivitySeed}
           lang={lang}
           onChangeDraws={setSensitivityDraws}
-          onRerun={() => setSensitivitySeedTick((x) => x + 1)}
+          onChangeSeed={setSensitivitySeed}
         />
       </main>
     </div>
