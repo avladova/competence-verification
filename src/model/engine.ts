@@ -25,7 +25,7 @@ export function aggregateLevels(
     case 'capped_sum':
       return Math.min(1, values.reduce((acc, v) => acc + v, 0));
     case 'lq': {
-      const q = Math.max(1.01, lqOrder);
+      const q = Math.max(1, lqOrder);
       const sumPow = values.reduce((acc, v) => acc + Math.pow(Math.max(0, v), q), 0);
       return Math.min(1, Math.pow(sumPow, 1 / q));
     }
